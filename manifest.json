@@ -1,0 +1,8 @@
+{
+  "name": "Дневник наблюдений",
+  "short_name": "Дневник",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfaf6",
+  "theme_color": "#b8e6d5"
+}

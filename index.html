@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b8e6d5">
+  <title>Дневник кипера</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header>
+    <h1>🌿 Дневник наблюдений</h1>
+  </header>
+
+  <main>
+    <!-- СВОДКА СЕЙЧАС -->
+    <section class="card" id="today-section">
+      <h2>Сейчас</h2>
+      <div id="today-summary" class="summary-box">Загрузка...</div>
+    </section>
+
+    <!-- ЕДИНЫЙ КАЛЕНДАРЬ -->
+    <section class="card" id="calendar-section">
+      <div class="cal-top">
+        <h2 id="cal-title">🍽 Кормление</h2>
+        <div class="segmented" id="cal-mode">
+          <button data-mode="feed" class="active">Кормление</button>
+          <button data-mode="molt">Линька</button>
+          <button data-mode="incubation">Инкубация</button>
+        </div>
+      </div>
+      <div id="calendar"></div>
+      <p class="hint">Нажми на день, чтобы отметить сразу нескольких питомцев.</p>
+    </section>
+
+    <!-- АНАЛИТИКА -->
+    <section class="card" id="analytics-section">
+      <h2>Аналитика и здоровье</h2>
+      <div id="analytics-content">Пока нет данных</div>
+    </section>
+
+    <!-- НОВАЯ ЗАПИСЬ -->
+    <section class="card" id="form-section">
+      <h2>Новая запись</h2>
+      <form id="entry-form">
+        <label>Вид животного
+          <select id="species-select" required></select>
+        </label>
+        <label>Событие
+          <select id="event-type" required>
+            <option value="">— выбери —</option>
+            <option value="кормление">Кормление</option>
+            <option value="линька">Линька</option>
+            <option value="кладка">Кладка</option>
+            <option value="инкубация">Инкубация</option>            <option value="здоровье">Здоровье</option>
+            <option value="заметка">Заметка</option>
+          </select>
+        </label>
+        <label>Дата
+          <input type="date" id="date" required>
+        </label>
+        <label>Заметка
+          <textarea id="note" rows="2" placeholder="Что произошло?"></textarea>
+        </label>
+        <button type="submit">Сохранить</button>
+      </form>
+    </section>
+
+    <!-- ПИТОМЦЫ -->
+    <section class="card" id="species-section">
+      <h2>Мои питомцы</h2>
+      <label>Фильтр по виду
+        <select id="species-filter"></select>
+      </label>
+      <div id="species-cards"></div>
+    </section>
+
+    <!-- ДОБАВИТЬ ЖИВОТНОЕ -->
+    <section class="card">
+      <details>
+        <summary><strong>Добавить вид / животное</strong></summary>
+        <form id="animal-form" style="margin-top:12px">
+          <label>Вид (рус)
+            <input type="text" id="new-species-ru" placeholder="Маисовый полоз" required>
+          </label>
+          <label>Вид (латынь)
+            <input type="text" id="new-species-lat" placeholder="Pantherophis guttatus" required>
+          </label>
+          <label>Имя / морфа
+            <input type="text" id="new-name" placeholder="Рубин" required>
+          </label>
+          <label>Колония на разведение?
+            <select id="new-colony">
+              <option value="false">Нет</option>
+              <option value="true">Да</option>
+            </select>
+          </label>
+          <label>График кормления (дней)
+            <input type="number" id="new-feeding-days" placeholder="7" min="1" value="7">
+          </label>
+          <label>График линьки (дней)
+            <input type="number" id="new-molting-days" placeholder="60" min="1" value="60">
+          </label>
+          <label>Температурный режим
+            <input type="text" id="new-temp" placeholder="28–30°C">
+          </label>
+          <button type="submit">Добавить</button>
+        </form>
+      </details>
+    </section>
+  </main>
+
+  <!-- МОДАЛКА КАРТОЧКИ -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ДНЯ -->
+  <div id="day-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="day-modal-close" class="modal-close">✕</button>
+      <div id="day-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
