@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#2f5d50"/>
+      <stop offset="55%" stop-color="#1e3f38"/>
+      <stop offset="100%" stop-color="#122823"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b8e6d5"/>
+      <stop offset="100%" stop-color="#7fc8b0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe6c8" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#ffd6c0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffd6c0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8c8f0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ffd6c0" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- фон -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- мягкие кольца-террариум -->
+  <circle cx="256" cy="270" r="170" fill="none" stroke="url(#ring)" stroke-width="10" opacity="0.55"/>
+  <circle cx="256" cy="270" r="128" fill="none" stroke="url(#ring)" stroke-width="6" opacity="0.35"/>
+
+  <!-- ветка -->
+  <path d="M110 330 C 180 300, 230 305, 280 285 C 320 268, 355 255, 400 250"
+        fill="none" stroke="#6f8f7f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M232 298 C 245 270, 260 250, 285 232"
+        fill="none" stroke="#6f8f7f" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- листья -->
+  <path d="M285 232 C 315 215, 350 218, 365 240 C 340 255, 305 255, 285 232 Z" fill="url(#leaf)"/>
+  <path d="M225 315 C 200 330, 165 328, 150 308 C 172 292, 205 292, 225 315 Z" fill="url(#leaf)" opacity="0.9"/>
+
+  <!-- светящийся глаз-точка -->
+  <circle cx="305" cy="238" r="42" fill="url(#glow)"/>
+  <circle cx="305" cy="238" r="13" fill="#fff3e0"/>
+  <circle cx="305" cy="238" r="6" fill="#3a3a4a"/>
+
+  <!-- маленькая точка-луна вверху -->
+  <circle cx="390" cy="120" r="10" fill="#d8c8f0" opacity="0.85"/>
+</svg>
