@@ -65,6 +65,30 @@
         <label>Заметка
           <textarea id="note" rows="2" placeholder="Что произошло?"></textarea>
         </label>
+	<div id="incubation-fields" style="display:none">
+  <label>Дата начала инкубации
+    <input type="date" id="inc-start">
+  </label>
+  <label>Дата окончания (ожидаемая)
+    <input type="date" id="inc-end">
+  </label>
+  <label>Температура
+    <input type="text" id="inc-temp" placeholder="24–26°C">
+  </label>
+  <label>Всего яиц в кладке
+    <input type="number" id="inc-total" min="0" placeholder="0">
+  </label>
+  <label>Итог инкубации
+    <select id="inc-result">
+      <option value="">— ещё идёт —</option>
+      <option value="вылупились">Вылупились</option>
+      <option value="не вылупились">Не вылупились</option>
+    </select>
+  </label>
+  <label>Сколько вылупилось
+    <input type="number" id="inc-hatched" min="0" placeholder="0">
+  </label>
+</div>
         <button type="submit">Сохранить</button>
       </form>
     </section>

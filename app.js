@@ -414,7 +414,84 @@ window.addEventListener("load", () => {
 function getAllIncubationMarks() {
   const marks = {};
   loadEntries().filter(e => e.eventType === "инкубация").forEach(e => {
-    (marks[e.date] = marks[e.date] || new Set()).add(e.animalId);
+    const start = e.incStart || e.date;
+    const end = e.incEnd || new Date().toISOString().slice(0, 10);
+    let d = new Date(start);
+    const last = new Date(end);
+    while (d <= last) {
+      const key = dateKey(d);
+      (marks[key] = marks[key] || new Set()).add(e.animalId);
+      d.setDate(d.getDate() + 1);
+    }
   });
   return marks;
 }
+// ===== Инкубация: отдельная логика =====
+(function () {
+  const speciesSel = document.getElementById("species-select");
+  const eventSel = document.getElementById("event-type");
+  const incFields = document.getElementById("incubation-fields");
+  if (!speciesSel || !eventSel || !incFields) return;
+
+  // Показывать поля инкубации и скрывать лишние события
+  const isIncubationSpecies = (speciesRu) => /инкубация/i.test(speciesRu || "");
+
+  const updateFormForSpecies = () => {
+    const sp = speciesSel.value || "";
+    const isInc = isIncubationSpecies(sp);
+    incFields.style.display = isInc ? "block" : "none";
+
+    // в списке событий оставить только Инкубация
+    [...eventSel.options].forEach(opt => {
+      if (opt.value === "") return;
+      const show = isInc ? opt.value === "инкубация" : opt.value !== "инкубация";
+      opt.hidden = !show;
+      opt.disabled = !show;
+    });
+    if (isInc && eventSel.value !== "инкубация") {
+      eventSel.value = "инкубация";
+    }
+    if (!isInc && eventSel.value === "инкубация") {
+      eventSel.value = "";
+    }
+  };
+
+  speciesSel.addEventListener("change", updateFormForSpecies);
+  updateFormForSpecies();
+
+  // Перехватываем сохранение записи, чтобы сохранить поля инкубации
+  const originalSubmit = document.getElementById("entry-form");
+  originalSubmit.addEventListener("submit", (ev) => {
+    const sp = speciesSel.value || "";
+    if (!isIncubationSpecies(sp)) return; // обычная логика
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+
+    const date = document.getElementById("date").value;
+    if (!sp || !date) return;
+    const animal = loadAnimals().find(a => a.speciesRu === sp);
+    if (!animal) return;
+
+    const entry = {
+      animalId: animal.id,
+      eventType: "инкубация",
+      date,
+      note: document.getElementById("note").value.trim(),
+      incStart: document.getElementById("inc-start").value,
+      incEnd: document.getElementById("inc-end").value,
+      incTemp: document.getElementById("inc-temp").value.trim(),
+      incTotal: document.getElementById("inc-total").value,
+      incResult: document.getElementById("inc-result").value,
+      incHatched: document.getElementById("inc-hatched").value
+    };
+
+    const entries = loadEntries();
+    entries.push(entry);
+    saveEntries(entries);
+
+    document.getElementById("entry-form").reset();
+    document.getElementById("date").valueAsDate = new Date();
+    updateFormForSpecies();
+    if (typeof renderAll === "function") renderAll();
+  }, true); // capture=true, чтобы сработать раньше встроенного обработчика
+})();
