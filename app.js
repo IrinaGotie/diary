@@ -229,9 +229,21 @@ const openSpeciesModal = (speciesRu) => {
   let html = `<h3>${speciesRu}</h3><div class="meta">${first.speciesLat}</div>
     <div class="regime">🍽 каждые ${first.feedingDays || "?"} дн.<br>🐍 каждые ${first.moltingDays || "?"} дн.<br>🌡 ${first.temp || "—"}</div>
     <strong>Записи (${list.length})</strong>`;
-  html += list.length ? `<ul>${list.map(e => `<li><strong>${e.eventType}</strong> · ${e.date}<br><span class="entry-meta">${e.note || ""}</span></li>`).join("")}</ul>` : "<p class='entry-meta'>Пока нет записей</p>";
+  html += list.length ? `<ul>${list.map(e => `<li><strong>${e.eventType}</strong> · ${e.date}<br><span class="entry-meta">${e.note || ""}</span> <button class="del-entry" data-idx="${entries.indexOf(e)}">🗑</button></li>`).join("")}</ul>` : "<p class='entry-meta'>Пока нет записей</p>";
+
   document.getElementById("modal-body").innerHTML = html;
   document.getElementById("modal").classList.remove("hidden");
+  document.querySelectorAll("#modal-body .del-entry").forEach(btn => {
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      if (!confirm("Удалить эту запись?")) return;
+      const all = loadEntries();
+      all.splice(Number(btn.dataset.idx), 1);
+      saveEntries(all);
+      openSpeciesModal(speciesRu);
+      renderAll();
+    };
+  });
 };
 
 const handleEntrySubmit = (ev) => {
