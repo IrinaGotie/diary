@@ -327,3 +327,14 @@ details summary { cursor: pointer; font-size: 0.95rem; }
   vertical-align: middle;
 }
 .del-entry:hover, .del-entry:active { opacity: 1; }
+
+
+span.del-entry {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.9em;
+  opacity: 0.35;
+  vertical-align: middle;
+  cursor: pointer;
+}
+span.del-entry:active { opacity: 1; }
