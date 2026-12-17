@@ -236,7 +236,7 @@ const openSpeciesModal = (speciesRu) => {
   document.querySelectorAll("#modal-body .del-entry").forEach(btn => {
     btn.onclick = (ev) => {
       ev.stopPropagation();
-      if (!confirm("Удалить эту запись?")) return;
+      if (!btn.dataset.armed) { btn.dataset.armed = "1"; btn.textContent = "точно?"; return; }
       const all = loadEntries();
       all.splice(Number(btn.dataset.idx), 1);
       saveEntries(all);
