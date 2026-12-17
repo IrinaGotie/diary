@@ -315,3 +315,15 @@ details summary { cursor: pointer; font-size: 0.95rem; }
   font-size: 0.75rem !important;
   min-width: 0 !important;
 }
+
+
+.del-entry {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  margin-left: 6px;
+  font-size: 0.85em;
+  opacity: 0.35;
+  vertical-align: middle;
+}
+.del-entry:hover, .del-entry:active { opacity: 1; }
