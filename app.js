@@ -518,7 +518,7 @@ const ROW_SPECS = {
   "rep-m-cleanup": [{ ph: "№ террариума" }],
   "rep-m-refuse": [{ ph: "№ телеграмма" }],
   "rep-a-cleanup": [{ ph: "Имя" }],
-  "rep-a-done": [{ ph: "Имя" }],
+  "rep-a-done": [{ ph: "Что сделали" }, { ph: "Имя" }],
   "rep-a-people": [{ ph: "Название" }, { ph: "Остаток" }, { ph: "+N" }],
   "rep-a-animals": [{ ph: "Название" }, { ph: "Сколько" }]
 };
@@ -572,7 +572,7 @@ function repRows(containerId) {
 function repSave() {
   const data = { rows: {}, fields: {} };
   Object.keys(ROW_SPECS).forEach(id => { data.rows[id] = repRows(id); });
-  $$r("#reports-pane [id^='rep-f-']").forEach(el => { data.fields[el.id] = el.value; });
+  $$r("#reports-pane [id^='rep-f-'], #reports-pane [id^='rep-e-']").forEach(el => { data.fields[el.id] = el.value; });
   try { localStorage.setItem(REP_KEY, JSON.stringify(data)); } catch (e) {}
 }
 
@@ -610,9 +610,11 @@ function genMorning() {
 }
 
 function genEvening() {
-  const line = (label, id, def) => "✓" + label + ": " + ($r("#rep-f-" + id).value.trim() || def || "-") + "\n";
+  const line = (label, id, def) => "✓" + label + ": " + (($r("#rep-f-" + id).value.trim()) || def || "-") + "\n";
   let t = "Вечерний отчет по животным:\nВсе на месте, все в порядке\n\n";
   t += line("кормление", "feed", "по графику");
+  const rf = $r("#rep-f-refuse");
+  if (rf && rf.value.trim() && rf.value.trim() !== "-") t += "Отказ: " + rf.value.trim() + "\n";
   t += line("лечение", "treat");
   t += line("купание", "bath", "по графику");
   t += line("уборка", "clean");
@@ -622,18 +624,24 @@ function genEvening() {
   t += line("продлили графики линьки", "extended");
   t += line("сняли таблички неконтакта после кормления", "tags");
   t += line("растения", "plants", "по графику");
-  t += "\n• мини бананоеды: " + ($r("#rep-f-t-banana").value.trim() || "23/24") + "\n";
-  t += "• хамелеон: " + ($r("#rep-f-t-cham").value.trim() || "24/30") + "\n";
-  t += "• кузнечики: " + ($r("#rep-f-t-cricket").value.trim() || "в норме") + "\n";
+  [["rep-e-an1","rep-e-t1"],["rep-e-an2","rep-e-t2"],["rep-e-an3","rep-e-t3"]].forEach(p => {
+    const n = $r("#" + p[0]) ? $r("#" + p[0]).value.trim() : "";
+    const v = $r("#" + p[1]) ? $r("#" + p[1]).value.trim() : "";
+    if (n && v) t += "• " + n + ": " + v + "\n";
+  });
   return t.trim();
-}
+}}
 
 function genAdmin() {
   let t = "Чек-лист Сокол\n\n";
   const clean = repRows("rep-a-cleanup").map(r => r[0]).filter(Boolean);
   t += "Уборка по графику: " + (clean.join(", ") || "-") + "\n";
-  const done = repRows("rep-a-done").map(r => r[0]).filter(Boolean);
-  t += "Что сделали: " + (done.join(", ") || "-") + "\n";
+  const done = repRows("rep-a-done").filter(r => r[0] || r[1]);
+  if (done.length) {
+    done.forEach(r => { t += "Что сделали: " + r[0] + (r[1] ? " (" + r[1] + ")" : "") + "\n"; });
+  } else {
+    t += "Что сделали: -\n";
+  }
   t += "\nОстатки по еде (людям):\n";
   repRows("rep-a-people").forEach(r => {
     if (!r[0]) return;

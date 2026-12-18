@@ -168,7 +168,7 @@
     <div class="rep-row">
       <select id="rep-f-sub-state">
         <option>в норме</option>
-        <option>перегрев</option>
+        <option>жарко</option>
         <option>прохладно</option>
       </select>
       <input id="rep-f-sub-t" class="rep-inp" placeholder="температура">
@@ -197,6 +197,8 @@
   <div class="report-pane" id="rep-pane-evening">
     <label class="rep-label">кормление</label>
     <input id="rep-f-feed" class="rep-inp" value="по графику">
+    <label class="rep-label">отказ от кормления</label>
+    <input id="rep-f-refuse" class="rep-inp" placeholder="-">
     <label class="rep-label">лечение</label>
     <input id="rep-f-treat" class="rep-inp" placeholder="по графику: ...">
     <label class="rep-label">купание</label>
@@ -216,9 +218,18 @@
     <label class="rep-label">растения</label>
     <input id="rep-f-plants" class="rep-inp" value="по графику">
     <label class="rep-label">Температуры и мелочи</label>
-    <input id="rep-f-t-banana" class="rep-inp" value="23/24">
-    <input id="rep-f-t-cham" class="rep-inp" value="24/30">
-    <input id="rep-f-t-cricket" class="rep-inp" value="в норме">
+    <div class="rep-row">
+      <input id="rep-e-an1" class="rep-inp" value="мини бананоеды" placeholder="животное">
+      <input id="rep-e-t1" class="rep-inp" value="23/24" placeholder="температура">
+    </div>
+    <div class="rep-row">
+      <input id="rep-e-an2" class="rep-inp" value="хамелеон" placeholder="животное">
+      <input id="rep-e-t2" class="rep-inp" value="24/30" placeholder="температура">
+    </div>
+    <div class="rep-row">
+      <input id="rep-e-an3" class="rep-inp" value="кузнечики" placeholder="животное">
+      <input id="rep-e-t3" class="rep-inp" value="в норме" placeholder="температура">
+    </div>
     <button type="button" class="rep-gen" data-gen="evening">Сформировать отчёт</button>
   </div>
 
