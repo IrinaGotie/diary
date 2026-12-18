@@ -516,7 +516,7 @@ const ROW_SPECS = {
   "rep-m-animals": [{ ph: "Животное" }, { ph: "23 или 27/24" }],
   "rep-m-cleanup": [{ ph: "№ террариума" }],
   "rep-m-refuse": [{ ph: "№ телеграмма" }],
-  "rep-a-cleanup": [{ ph: "Имя" }],
+  "rep-a-cleanup": [{ ph: "Задача" }],
   "rep-a-done": [{ ph: "Что сделали" }, { ph: "Имя" }],
   "rep-a-people": [{ ph: "Название" }, { ph: "Остаток" }, { ph: "+N" }],
   "rep-a-animals": [{ ph: "Название" }, { ph: "Сколько" }]
@@ -640,7 +640,7 @@ function genEvening() {
 function genAdmin() {
   let t = "Чек-лист Сокол\n\n";
   const clean = repRows("rep-a-cleanup").map(r => r[0]).filter(Boolean);
-  t += "Уборка по графику: " + (clean.join(", ") || "-") + "\n";
+  if (clean.length) { t += "Уборка по графику:\n"; clean.forEach(c => t += c + "\n"); } else { t += "Уборка по графику: -\n"; }
   const done = repRows("rep-a-done").filter(r => r[0] || r[1]);
   if (done.length) {
     done.forEach(r => { t += "Что сделали: " + r[0] + (r[1] ? " (" + r[1] + ")" : "") + "\n"; });

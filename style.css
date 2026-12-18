@@ -351,3 +351,7 @@ span.del-entry:active { opacity: 1; }
 .rep-x { padding: 4px 8px; }
 #rep-output { width: 100%; margin-top: 12px; }
 #rep-copy { margin-top: 6px; }
+
+.rep-inp { flex: 1 1 180px; min-width: 160px; padding: 12px; font-size: 1.1rem; }
+.rep-row { display: flex; gap: 8px; }
+.rep-row select { flex: 1 1 220px; padding: 12px; font-size: 1.1rem; }
