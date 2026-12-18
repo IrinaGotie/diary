@@ -524,7 +524,7 @@ const ROW_SPECS = {
 };
 
 const REP_DEFAULTS = {
-  "rep-m-animals": [["Крокодиловый сцинк", ""], ["Кошачий геккон", ""], ["Буланже", ""], ["Базилик", ""]],
+  "rep-m-animals": [["Крокодиловый сцинк", "23"], ["Кошачий геккон", "23"], ["Буланже", "27/24"], ["Базилик", "28/24"]], ["Кошачий геккон", ""], ["Буланже", ""], ["Базилик", ""]],
   "rep-m-cleanup": [[""]],
   "rep-m-refuse": [[""]],
   "rep-a-cleanup": [[""]],
@@ -629,8 +629,13 @@ function genEvening() {
     const v = $r("#" + p[1]) ? $r("#" + p[1]).value.trim() : "";
     if (n && v) t += "• " + n + ": " + v + "\n";
   });
-  return t.trim();
-}}
+  return t.trim();  [["rep-e-an1","rep-e-t1"],["rep-e-an2","rep-e-t2"],["rep-e-an3","rep-e-t3"]].forEach(p => {
+    const n = $r("#" + p[0]) ? $r("#" + p[0]).value.trim() : "";
+    const v = $r("#" + p[1]) ? $r("#" + p[1]).value.trim() : "";
+    if (n && v) t += "• " + n + ": " + v + "\n";
+  });
+  const cm = $r("#rep-f-comment") ? $r("#rep-f-comment").value.trim() : "";
+  if (cm) t += "\nКомментарий: " + cm + "\n";}}
 
 function genAdmin() {
   let t = "Чек-лист Сокол\n\n";
