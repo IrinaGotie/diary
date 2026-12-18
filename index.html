@@ -155,6 +155,7 @@
 
   <script src="app.js"></script>
 
+
 <section class="card" id="reports-pane">
   <h2>📋 Отчёты</h2>
   <div class="rep-tabs">
@@ -217,6 +218,7 @@
     <input id="rep-f-tags" class="rep-inp">
     <label class="rep-label">растения</label>
     <input id="rep-f-plants" class="rep-inp" value="по графику">
+
     <label class="rep-label">Температуры и мелочи</label>
     <div class="rep-row">
       <input id="rep-e-an1" class="rep-inp" value="мини бананоеды" placeholder="животное">
@@ -228,10 +230,13 @@
     </div>
     <div class="rep-row">
       <input id="rep-e-an3" class="rep-inp" value="кузнечики" placeholder="животное">
-      <input id="rep-e-t3" class="rep-inp" value="в норме" placeholder="температура">
+      <input id="rep-e-t3" class="rep-inp" value="в норме, + 2 малыша" placeholder="температура">
     </div>
-    <label class="rep-label">Комментарий</label><input id="rep-f-comment" class="rep-inp" value="вылупились кузнечики">
-<button type="button" class="rep-gen" data-gen="evening">Сформировать отчёт</button>
+
+    <label class="rep-label">Комментарий</label>
+    <input id="rep-f-comment" class="rep-inp" placeholder="например: вылупились кузнечики">
+
+    <button type="button" class="rep-gen" data-gen="evening">Сформировать отчёт</button>
   </div>
 
   <div class="report-pane" id="rep-pane-admin">
@@ -239,9 +244,9 @@
     <div class="rep-rows" id="rep-a-cleanup"></div>
     <button type="button" class="rep-add" data-rows="rep-a-cleanup">+ имя</button>
 
-    <label class="rep-label">Что сделали (имена)</label>
+    <label class="rep-label">Что сделали</label>
     <div class="rep-rows" id="rep-a-done"></div>
-    <button type="button" class="rep-add" data-rows="rep-a-done">+ имя</button>
+    <button type="button" class="rep-add" data-rows="rep-a-done">+ пара</button>
 
     <label class="rep-label">Остатки по еде (людям)</label>
     <div class="rep-rows" id="rep-a-people"></div>

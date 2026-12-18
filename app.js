@@ -508,8 +508,7 @@ function getAllIncubationMarks() {
   }, true); // capture=true, чтобы сработать раньше встроенного обработчика
 })();
 
-
-const REP_KEY = "kip_reports_v1";
+const REP_KEY = "kip_reports_v2";
 const $r = (s, r) => (r || document).querySelector(s);
 const $$r = (s, r) => Array.from((r || document).querySelectorAll(s));
 
@@ -524,11 +523,11 @@ const ROW_SPECS = {
 };
 
 const REP_DEFAULTS = {
-  "rep-m-animals": [["Крокодиловый сцинк", "23"], ["Кошачий геккон", "23"], ["Буланже", "27/24"], ["Базилик", "28/24"]], ["Кошачий геккон", ""], ["Буланже", ""], ["Базилик", ""]],
+  "rep-m-animals": [["Крокодиловый сцинк", "23"], ["Кошачий геккон", "23"], ["Буланже", "27/24"], ["Базилик", "28/24"]],
   "rep-m-cleanup": [[""]],
   "rep-m-refuse": [[""]],
   "rep-a-cleanup": [[""]],
-  "rep-a-done": [[""], [""], [""]],
+  "rep-a-done": [["", ""], ["", ""], ["", ""]],
   "rep-a-people": [
     ["Молоко", "5", "26"], ["Печенье", "8", "8"], ["Шок. печенье", "14", "0"],
     ["Сушки", "2,5", "23"], ["Крекер (рыбки)", "3", "20"], ["Вафли", "6", "6"],
@@ -572,7 +571,9 @@ function repRows(containerId) {
 function repSave() {
   const data = { rows: {}, fields: {} };
   Object.keys(ROW_SPECS).forEach(id => { data.rows[id] = repRows(id); });
-  $$r("#reports-pane [id^='rep-f-'], #reports-pane [id^='rep-e-']").forEach(el => { data.fields[el.id] = el.value; });
+  $$r("#reports-pane input[id^='rep-f-'], #reports-pane input[id^='rep-e-']").forEach(el => { data.fields[el.id] = el.value; });
+  const sel = $r("#rep-f-sub-state");
+  if (sel) data.fields["rep-f-sub-state"] = sel.value;
   try { localStorage.setItem(REP_KEY, JSON.stringify(data)); } catch (e) {}
 }
 
@@ -618,24 +619,23 @@ function genEvening() {
   t += line("лечение", "treat");
   t += line("купание", "bath", "по графику");
   t += line("уборка", "clean");
-  t += line("генерал", "general");
+  t += line("генерал", "general2");
   t += line("вышли из линьки", "out");
   t += line("ушли в линьку", "in");
   t += line("продлили графики линьки", "extended");
   t += line("сняли таблички неконтакта после кормления", "tags");
   t += line("растения", "plants", "по графику");
   [["rep-e-an1","rep-e-t1"],["rep-e-an2","rep-e-t2"],["rep-e-an3","rep-e-t3"]].forEach(p => {
-    const n = $r("#" + p[0]) ? $r("#" + p[0]).value.trim() : "";
-    const v = $r("#" + p[1]) ? $r("#" + p[1]).value.trim() : "";
+    const nEl = $r("#" + p[0]);
+    const vEl = $r("#" + p[1]);
+    const n = nEl ? nEl.value.trim() : "";
+    const v = vEl ? vEl.value.trim() : "";
     if (n && v) t += "• " + n + ": " + v + "\n";
   });
-  return t.trim();  [["rep-e-an1","rep-e-t1"],["rep-e-an2","rep-e-t2"],["rep-e-an3","rep-e-t3"]].forEach(p => {
-    const n = $r("#" + p[0]) ? $r("#" + p[0]).value.trim() : "";
-    const v = $r("#" + p[1]) ? $r("#" + p[1]).value.trim() : "";
-    if (n && v) t += "• " + n + ": " + v + "\n";
-  });
-  const cm = $r("#rep-f-comment") ? $r("#rep-f-comment").value.trim() : "";
-  if (cm) t += "\nКомментарий: " + cm + "\n";}}
+  const cm = $r("#rep-f-comment");
+  if (cm && cm.value.trim()) t += "\nКомментарий: " + cm.value.trim() + "\n";
+  return t.trim();
+}
 
 function genAdmin() {
   let t = "Чек-лист Сокол\n\n";
