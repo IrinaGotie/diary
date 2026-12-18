@@ -338,3 +338,16 @@ span.del-entry {
   cursor: pointer;
 }
 span.del-entry:active { opacity: 1; }
+
+.rep-tabs { display: flex; gap: 8px; margin: 8px 0; }
+.rep-tab { flex: 1; padding: 8px; border-radius: 12px; border: 1px solid #ddd; background: #fff; font-size: 0.95rem; }
+.rep-tab.active { background: #bfe3d0; border-color: #8fcbb0; font-weight: 600; }
+.report-pane { display: none; }
+.report-pane.show { display: block; }
+.rep-label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 0.9rem; }
+.rep-row { display: flex; gap: 6px; margin: 4px 0; align-items: center; }
+.rep-inp { flex: 1; min-width: 0; }
+.rep-add, .rep-x { border: 1px solid #ccc; background: #fff; border-radius: 10px; padding: 4px 10px; }
+.rep-x { padding: 4px 8px; }
+#rep-output { width: 100%; margin-top: 12px; }
+#rep-copy { margin-top: 6px; }

@@ -507,3 +507,189 @@ function getAllIncubationMarks() {
     if (typeof renderAll === "function") renderAll();
   }, true); // capture=true, чтобы сработать раньше встроенного обработчика
 })();
+
+
+const REP_KEY = "kip_reports_v1";
+const $r = (s, r) => (r || document).querySelector(s);
+const $$r = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+const ROW_SPECS = {
+  "rep-m-animals": [{ ph: "Животное" }, { ph: "23 или 27/24" }],
+  "rep-m-cleanup": [{ ph: "№ террариума" }],
+  "rep-m-refuse": [{ ph: "№ телеграмма" }],
+  "rep-a-cleanup": [{ ph: "Имя" }],
+  "rep-a-done": [{ ph: "Имя" }],
+  "rep-a-people": [{ ph: "Название" }, { ph: "Остаток" }, { ph: "+N" }],
+  "rep-a-animals": [{ ph: "Название" }, { ph: "Сколько" }]
+};
+
+const REP_DEFAULTS = {
+  "rep-m-animals": [["Крокодиловый сцинк", ""], ["Кошачий геккон", ""], ["Буланже", ""], ["Базилик", ""]],
+  "rep-m-cleanup": [[""]],
+  "rep-m-refuse": [[""]],
+  "rep-a-cleanup": [[""]],
+  "rep-a-done": [[""], [""], [""]],
+  "rep-a-people": [
+    ["Молоко", "5", "26"], ["Печенье", "8", "8"], ["Шок. печенье", "14", "0"],
+    ["Сушки", "2,5", "23"], ["Крекер (рыбки)", "3", "20"], ["Вафли", "6", "6"],
+    ["Пряники", "4", "20"], ["Кофе", "1", "8"], ["Какао", "~2 пакета", ""],
+    ["Сахар", "3", ""], ["Корица", "0,5", "5 пакетиков"], ["Салфетки", "14", ""]
+  ],
+  "rep-a-animals": [
+    ["Морковь", "огрызок"], ["Яблоки", "5 шт."], ["Руккола", "нет"],
+    ["Айсберг", "качан"], ["Салат", "качан"], ["Бананы", "нет"],
+    ["Кабачок", "нет"], ["Огурцы", "нет"], ["Перепелиные яйца", "8 шт."]
+  ]
+};
+
+function repAddRow(containerId, values) {
+  const c = document.getElementById(containerId);
+  if (!c) return null;
+  const row = document.createElement("div");
+  row.className = "rep-row";
+  (ROW_SPECS[containerId] || []).forEach((spec, i) => {
+    const inp = document.createElement("input");
+    inp.className = "rep-inp";
+    inp.placeholder = spec.ph || "";
+    if (values && values[i]) inp.value = values[i];
+    row.appendChild(inp);
+  });
+  const x = document.createElement("button");
+  x.type = "button";
+  x.className = "rep-x";
+  x.textContent = "×";
+  x.onclick = () => { row.remove(); repSave(); };
+  row.appendChild(x);
+  c.appendChild(row);
+  return row;
+}
+
+function repRows(containerId) {
+  const c = document.getElementById(containerId);
+  return c ? $$r(".rep-row", c).map(r => $$r("input", r).map(i => i.value.trim())) : [];
+}
+
+function repSave() {
+  const data = { rows: {}, fields: {} };
+  Object.keys(ROW_SPECS).forEach(id => { data.rows[id] = repRows(id); });
+  $$r("#reports-pane [id^='rep-f-']").forEach(el => { data.fields[el.id] = el.value; });
+  try { localStorage.setItem(REP_KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+function repRestore() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(REP_KEY) || "null"); } catch (e) {}
+  Object.keys(ROW_SPECS).forEach(id => {
+    const c = document.getElementById(id);
+    if (!c) return;
+    c.innerHTML = "";
+    const rows = (data && data.rows && data.rows[id] && data.rows[id].length) ? data.rows[id] : REP_DEFAULTS[id];
+    rows.forEach(vals => repAddRow(id, vals));
+  });
+  if (data && data.fields) Object.keys(data.fields).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = data.fields[id];
+  });
+}
+
+function genMorning() {
+  const sub = $r("#rep-f-sub-state").value || "в норме";
+  const subT = $r("#rep-f-sub-t").value.trim();
+  let t = "Все на месте и в порядке\n\nТемпература:\n";
+  t += "* Подсобка: " + sub + (subT ? ", " + subT : "") + "\n";
+  repRows("rep-m-animals").forEach(r => { if (r[0]) t += "* " + r[0] + ": " + (r[1] || "?") + "\n"; });
+  const clean = repRows("rep-m-cleanup").map(r => r[0]).filter(Boolean);
+  t += "\nНеобходимо убраться у:\n" + (clean.length ? clean.map(n => "* " + n).join("\n") : "-") + "\n";
+  t += "\nГенералить:\n" + ($r("#rep-f-general").value.trim() || "-") + "\n";
+  t += "\nТаблички у змей актуализированы.\n";
+  const refuse = repRows("rep-m-refuse").map(r => r[0]).filter(Boolean);
+  if (refuse.length) t += "\nОтказ у:\n" + refuse.map(n => "* " + n).join("\n") + "\n";
+  const fixed = $r("#rep-f-fixed").value.trim();
+  if (fixed) t += "\nПоправили: " + fixed + "\n";
+  return t.trim();
+}
+
+function genEvening() {
+  const line = (label, id, def) => "✓" + label + ": " + ($r("#rep-f-" + id).value.trim() || def || "-") + "\n";
+  let t = "Вечерний отчет по животным:\nВсе на месте, все в порядке\n\n";
+  t += line("кормление", "feed", "по графику");
+  t += line("лечение", "treat");
+  t += line("купание", "bath", "по графику");
+  t += line("уборка", "clean");
+  t += line("генерал", "general");
+  t += line("вышли из линьки", "out");
+  t += line("ушли в линьку", "in");
+  t += line("продлили графики линьки", "extended");
+  t += line("сняли таблички неконтакта после кормления", "tags");
+  t += line("растения", "plants", "по графику");
+  t += "\n• мини бананоеды: " + ($r("#rep-f-t-banana").value.trim() || "23/24") + "\n";
+  t += "• хамелеон: " + ($r("#rep-f-t-cham").value.trim() || "24/30") + "\n";
+  t += "• кузнечики: " + ($r("#rep-f-t-cricket").value.trim() || "в норме") + "\n";
+  return t.trim();
+}
+
+function genAdmin() {
+  let t = "Чек-лист Сокол\n\n";
+  const clean = repRows("rep-a-cleanup").map(r => r[0]).filter(Boolean);
+  t += "Уборка по графику: " + (clean.join(", ") || "-") + "\n";
+  const done = repRows("rep-a-done").map(r => r[0]).filter(Boolean);
+  t += "Что сделали: " + (done.join(", ") || "-") + "\n";
+  t += "\nОстатки по еде (людям):\n";
+  repRows("rep-a-people").forEach(r => {
+    if (!r[0]) return;
+    t += "• " + r[0] + " - " + (r[1] || "—") + (r[2] ? " (+" + r[2].replace(/^\+/, "") + ")шт." : "") + "\n";
+  });
+  t += "\nОстатки по еде (животным):\n";
+  repRows("rep-a-animals").forEach(r => {
+    if (!r[0]) return;
+    t += "• " + r[0] + " - " + (r[1] || "нет") + "\n";
+  });
+  return t.trim();
+}
+
+function repCopy() {
+  const txt = $r("#rep-output").value;
+  if (!txt) return;
+  const done = () => {
+    const b = $r("#rep-copy");
+    b.textContent = "Скопировано ✓";
+    setTimeout(() => { b.textContent = "Скопировать"; }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => repCopyFallback(txt, done));
+  } else repCopyFallback(txt, done);
+}
+
+function repCopyFallback(txt, done) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) {}
+  ta.remove();
+}
+
+function initReports() {
+  if (!document.getElementById("reports-pane")) return;
+  $r(".rep-tabs").addEventListener("click", e => {
+    const b = e.target.closest(".rep-tab");
+    if (!b) return;
+    $$r(".rep-tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    $$r(".report-pane").forEach(p => p.classList.remove("show"));
+    const pane = document.getElementById("rep-pane-" + b.dataset.report);
+    if (pane) pane.classList.add("show");
+  });
+  $$r(".rep-add").forEach(btn => btn.addEventListener("click", () => repAddRow(btn.dataset.rows)));
+  document.getElementById("reports-pane").addEventListener("input", repSave);
+  repRestore();
+  $$r(".rep-gen").forEach(btn => btn.addEventListener("click", () => {
+    const fns = { morning: genMorning, evening: genEvening, admin: genAdmin };
+    $r("#rep-output").value = fns[btn.dataset.gen]();
+    repSave();
+  }));
+  $r("#rep-copy").addEventListener("click", repCopy);
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initReports);
+else initReports();

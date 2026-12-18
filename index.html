@@ -154,5 +154,97 @@
   </div>
 
   <script src="app.js"></script>
+
+<section class="card" id="reports-pane">
+  <h2>📋 Отчёты</h2>
+  <div class="rep-tabs">
+    <button type="button" class="rep-tab active" data-report="morning">Утренний</button>
+    <button type="button" class="rep-tab" data-report="evening">Вечерний</button>
+    <button type="button" class="rep-tab" data-report="admin">Админский</button>
+  </div>
+
+  <div class="report-pane show" id="rep-pane-morning">
+    <label class="rep-label">Подсобка</label>
+    <div class="rep-row">
+      <select id="rep-f-sub-state">
+        <option>в норме</option>
+        <option>перегрев</option>
+        <option>прохладно</option>
+      </select>
+      <input id="rep-f-sub-t" class="rep-inp" placeholder="температура">
+    </div>
+    <label class="rep-label">Температура животных</label>
+    <div class="rep-rows" id="rep-m-animals"></div>
+    <button type="button" class="rep-add" data-rows="rep-m-animals">+ животное</button>
+
+    <label class="rep-label">Необходимо убраться у:</label>
+    <div class="rep-rows" id="rep-m-cleanup"></div>
+    <button type="button" class="rep-add" data-rows="rep-m-cleanup">+ террариум</button>
+
+    <label class="rep-label">Генералить</label>
+    <input id="rep-f-general" class="rep-inp" placeholder="или -">
+
+    <label class="rep-label">Отказ у (№ телеграмма)</label>
+    <div class="rep-rows" id="rep-m-refuse"></div>
+    <button type="button" class="rep-add" data-rows="rep-m-refuse">+ номер</button>
+
+    <label class="rep-label">Что поправили</label>
+    <input id="rep-f-fixed" class="rep-inp" placeholder="свободная строка">
+
+    <button type="button" class="rep-gen" data-gen="morning">Сформировать отчёт</button>
+  </div>
+
+  <div class="report-pane" id="rep-pane-evening">
+    <label class="rep-label">кормление</label>
+    <input id="rep-f-feed" class="rep-inp" value="по графику">
+    <label class="rep-label">лечение</label>
+    <input id="rep-f-treat" class="rep-inp" placeholder="по графику: ...">
+    <label class="rep-label">купание</label>
+    <input id="rep-f-bath" class="rep-inp" value="по графику">
+    <label class="rep-label">уборка</label>
+    <input id="rep-f-clean" class="rep-inp" placeholder="-">
+    <label class="rep-label">генерал</label>
+    <input id="rep-f-general2" class="rep-inp" placeholder="-">
+    <label class="rep-label">вышли из линьки</label>
+    <input id="rep-f-out" class="rep-inp">
+    <label class="rep-label">ушли в линьку</label>
+    <input id="rep-f-in" class="rep-inp" placeholder="-">
+    <label class="rep-label">продлили графики линьки</label>
+    <input id="rep-f-extended" class="rep-inp" placeholder="-">
+    <label class="rep-label">сняли таблички неконтакта после кормления</label>
+    <input id="rep-f-tags" class="rep-inp">
+    <label class="rep-label">растения</label>
+    <input id="rep-f-plants" class="rep-inp" value="по графику">
+    <label class="rep-label">Температуры и мелочи</label>
+    <input id="rep-f-t-banana" class="rep-inp" value="23/24">
+    <input id="rep-f-t-cham" class="rep-inp" value="24/30">
+    <input id="rep-f-t-cricket" class="rep-inp" value="в норме">
+    <button type="button" class="rep-gen" data-gen="evening">Сформировать отчёт</button>
+  </div>
+
+  <div class="report-pane" id="rep-pane-admin">
+    <label class="rep-label">Уборка по графику (имена)</label>
+    <div class="rep-rows" id="rep-a-cleanup"></div>
+    <button type="button" class="rep-add" data-rows="rep-a-cleanup">+ имя</button>
+
+    <label class="rep-label">Что сделали (имена)</label>
+    <div class="rep-rows" id="rep-a-done"></div>
+    <button type="button" class="rep-add" data-rows="rep-a-done">+ имя</button>
+
+    <label class="rep-label">Остатки по еде (людям)</label>
+    <div class="rep-rows" id="rep-a-people"></div>
+    <button type="button" class="rep-add" data-rows="rep-a-people">+ позиция</button>
+
+    <label class="rep-label">Остатки по еде (животным)</label>
+    <div class="rep-rows" id="rep-a-animals"></div>
+    <button type="button" class="rep-add" data-rows="rep-a-animals">+ позиция</button>
+
+    <button type="button" class="rep-gen" data-gen="admin">Сформировать отчёт</button>
+  </div>
+
+  <textarea id="rep-output" rows="12" placeholder="Готовый отчёт появится здесь"></textarea>
+  <button type="button" id="rep-copy">Скопировать</button>
+</section>
+
 </body>
 </html>
